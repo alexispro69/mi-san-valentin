@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín 💖</title>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff8fa3, #ffc2d1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 28px 26px;
+    border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.2);
+    max-width: 360px;
+    width: 90%;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: #e63946;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin: 14px 0;
+    color: #333;
+}
+
+.buttons {
+    position: relative;
+    height: 90px;
+    margin-top: 10px;
+}
+
+button {
+    padding: 12px 24px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.yes {
+    background: #e63946;
+    color: white;
+}
+
+.no {
+    background: #adb5bd;
+    color: white;
+    position: absolute;
+}
+
+#message {
+    margin-top: 14px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #e63946;
+}
+
+#confirm {
+    margin-top: 8px;
+    font-size: 1rem;
+    color: #333;
+    display: none;
+}
+
+.footer {
+    margin-top: 16px;
+    font-size: .9rem;
+    color: #666;
+}
+
+.heart {
+    position: fixed;
+    font-size: 22px;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Thania 💖</h1>
+
+    <p>
+        No voy a hacerlo largo.<br>
+        Me gusta compartir tiempo contigo<br>
+        y me encantaría que este 14<br>
+        fuera especial, contigo.
+    </p>
+
+    <p><strong>¿Quieres ser mi San Valentín? 🌹</strong></p>
+
+    <div class="buttons">
+        <button class="yes" onclick="sayYes()">Sí 💕</button>
+        <button class="no" id="noBtn" onmouseover="moveNo()">No 🙈</button>
+    </div>
+
+    <div id="message"></div>
+    <div id="confirm">🕔 La cita es a las 5:00 pm</div>
+
+    <div class="footer">📸 Mándame foto de tu respuesta</div>
+</div>
+
+<audio id="musicYes" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+<audio id="musicNo" src="https://www.soundjay.com/buttons/sounds/button-10.mp3"></audio>
+
+<script>
+(function(){
+    emailjs.init("TU_PUBLIC_KEY");
+})();
+
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.top = Math.random() * 120 + "px";
+    btn.style.left = Math.random() * 120 + "px";
+    document.getElementById("message").innerText = "Intenta de nuevo 💫";
+    document.getElementById("musicNo").play();
+}
+
+function sayYes() {
+    document.getElementById("message").innerText = "Me hiciste sonreír 💖";
+    document.getElementById("confirm").style.display = "block";
+    document.getElementById("musicYes").play();
+    createHearts();
+    sendEmail();
+}
+
+function createHearts() {
+    for (let i = 0; i < 30; i++) {
+        let h = document.createElement("div");
+        h.className = "heart";
+        h.innerText = "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 4000);
+    }
+}
+
+function sendEmail() {
+    emailjs.send("TU_SERVICE_ID", "TU_TEMPLATE_ID", {
+        to_email: "alexis.gf049@gmail.com",
+        message: "💖 Thania dijo que SÍ. La cita es a las 5:00 pm."
+    });
+}
+</script>
+
+</body>
+</html>
